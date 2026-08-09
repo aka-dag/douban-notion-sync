@@ -1,0 +1,46 @@
+{
+  "name": "douban-backup",
+  "version": "2.0.0",
+  "description": "Sync completed Douban movie, music, and book RSS items to Notion",
+  "type": "module",
+  "scripts": {
+    "sync": "tsx src/index.ts",
+    "test": "tsx --test src/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aka-dag/douban-backup.git"
+  },
+  "keywords": [
+    "douban",
+    "notion",
+    "backup",
+    "rss"
+  ],
+  "author": "aka-dag",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/aka-dag/douban-backup/issues"
+  },
+  "homepage": "https://github.com/aka-dag/douban-backup#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^28.0.1",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "@notionhq/client": "^5.20.0",
+    "consola": "^3.4.2",
+    "dayjs": "^1.11.20",
+    "dotenv": "^17.4.2",
+    "got": "^15.0.2",
+    "jsdom": "^29.0.2",
+    "rss-parser": "^3.13.0",
+    "tough-cookie": "^6.0.1"
+  }
+}

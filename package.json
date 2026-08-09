@@ -1,44 +1,43 @@
 {
   "name": "douban-backup",
-  "version": "1.0.0",
-  "description": "script to handle douban backup",
-  "exports": "./index.js",
+  "version": "2.0.0",
+  "description": "Sync completed Douban movie, music, and book RSS items to Notion",
   "type": "module",
   "scripts": {
-    "sync": "tsx src/index.ts"
+    "sync": "tsx src/index.ts",
+    "test": "tsx --test src/*.test.ts",
+    "typecheck": "tsc --noEmit"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bambooom/douban-backup.git"
+    "url": "git+https://github.com/aka-dag/douban-backup.git"
   },
   "keywords": [
     "douban",
     "notion",
-    "neodb",
     "backup",
-    "csv",
-    "rss",
-    "userscript"
+    "rss"
   ],
-  "author": "zhuzi <nmz89825@gmail.com>",
+  "author": "aka-dag",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/bambooom/douban-backup/issues"
+    "url": "https://github.com/aka-dag/douban-backup/issues"
   },
-  "homepage": "https://github.com/bambooom/douban-backup#readme",
+  "homepage": "https://github.com/aka-dag/douban-backup#readme",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "devDependencies": {
     "@types/jsdom": "^28.0.1",
-    "tsx": "^4.21.0"
+    "@types/node": "^24.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.0"
   },
   "dependencies": {
     "@notionhq/client": "^5.20.0",
     "consola": "^3.4.2",
     "dayjs": "^1.11.20",
     "dotenv": "^17.4.2",
-    "fast-csv": "^5.0.5",
     "got": "^15.0.2",
     "jsdom": "^29.0.2",
     "rss-parser": "^3.13.0",

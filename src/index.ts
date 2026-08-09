@@ -1,24 +1,35 @@
+import 'dotenv/config';
+import { Client } from '@notionhq/client';
 import { consola } from 'consola';
+import { loadConfig } from './config';
+import { syncNotion } from './handle-notion';
 import { fetchRSSFeeds, handleRSSFeeds } from './handle-rss';
-import handleNotion from './handle-notion';
-import handleNeodb from './handle-neodb';
 import { ItemStatus } from './types';
 
-async function main(): Promise<void> {
-  const feeds = await fetchRSSFeeds();
-  if (feeds.length === 0) {
-    consola.info('No new items.');
+export async function main(): Promise<void> {
+  const config = loadConfig();
+  const rssItems = await fetchRSSFeeds(config.doubanUserId);
+  const completedItems = handleRSSFeeds(rssItems)
+    .filter((item) => item.status === ItemStatus.Complete);
+
+  if (completedItems.length === 0) {
+    consola.info('No completed movie, music, or book items in the current RSS feed.');
     return;
   }
 
-  const normalizedFeeds = handleRSSFeeds(feeds);
-  const completeFeeds = normalizedFeeds.filter(f => f.status === ItemStatus.Complete);
+  const client = new Client({
+    auth: config.notionToken,
+    notionVersion: '2025-09-03',
+  });
+  const result = await syncNotion(completedItems, {
+    client,
+    databaseIds: config.databaseIds,
+  });
 
-  if (completeFeeds.length) {
-    await handleNotion(completeFeeds);
-  }
-
-  await handleNeodb(normalizedFeeds);
+  consola.success(`Sync finished. Created ${result.created}, updated ${result.updated}.`);
 }
 
-main();
+main().catch((error) => {
+  consola.error(error);
+  process.exitCode = 1;
+});

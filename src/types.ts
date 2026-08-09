@@ -1,28 +1,22 @@
-import Parser from 'rss-parser';
-import DB_PROPERTIES from '../cols.json';
-
-export type DB_PROPERTIES_KEYS = Exclude<keyof typeof DB_PROPERTIES, "NAME">;
+import type Parser from 'rss-parser';
 
 export enum ItemCategory {
   Movie = 'movie',
   Music = 'music',
   Book = 'book',
-  Game = 'game',
-  Drama = 'drama',
-};
+}
 
 export enum ItemStatus {
   Wishlist = 'wishlist',
   Progress = 'progress',
   Complete = 'complete',
-};
+}
 
-export type RSSFeedItem = {
-  [key: string]: any;
-} & Parser.Item;
+export type RSSFeedItem = Parser.Item;
 
 export type FeedItem = {
   id: string;
+  title: string;
   link: string;
   rating: number | null;
   comment: string | null;
@@ -31,76 +25,25 @@ export type FeedItem = {
   category: ItemCategory;
 };
 
-export enum NotionPropTypesEnum {
-  TITLE = 'title',
-  RICH_TEXT = 'rich_text',
-  FILES = 'files',
-  SELECT = 'select',
-  DATE = 'date',
-  MULTI_SELECT = 'multi_select',
-  NUMBER = 'number',
-  URL = 'url',
-};
-
-export type NotionRichTextPropType = {
-  id?: string;
-  type: NotionPropTypesEnum.RICH_TEXT;
-  rich_text: { type: 'text'; text: { content: string; } }[];
-};
-
-export type NotionTitlePropType = {
-  id?: 'title';
-  type: NotionPropTypesEnum.TITLE;
-  title: { text: { content: string; } }[];
-};
-
-export type NotionFilesPropType = {
-  id?: string;
-  type: NotionPropTypesEnum.FILES;
-  files: { name: string; type: 'external'; external: { url: string; } }[];
-};
-
-export type NotionSelectPropType = {
-  id?: string;
-  type: NotionPropTypesEnum.SELECT;
-  select: { name: string; } | null;
-};
-
-export type NotionDatePropType = {
-  id?: string;
-  type: NotionPropTypesEnum.DATE;
-  date: { start: string; end: string | null; time_zone: string | null; };
-};
-
-export type NotionMultiSelectPropType = {
-  id?: string;
-  type: NotionPropTypesEnum.MULTI_SELECT;
-  multi_select: { name: string; }[];
-};
-
-export type NotionNumberPropType = {
-  id?: string;
-  type: NotionPropTypesEnum.NUMBER;
-  number: number | null;
-};
-
-export type NotionUrlPropType = {
-  id?: string;
-  type: NotionPropTypesEnum.URL;
-  url: string;
-};
-
-export type NotionColPropTypes =
-  | NotionRichTextPropType
-  | NotionTitlePropType
-  | NotionFilesPropType
-  | NotionSelectPropType
-  | NotionDatePropType
-  | NotionMultiSelectPropType
-  | NotionNumberPropType
-  | NotionUrlPropType;
-
-export type FailedItem = {
-  link: string;
+export type DoubanMetadata = {
   title: string;
+  releaseDate?: string;
+  publicationDate?: string;
+  directors?: string;
+  screenwriters?: string;
+  actors?: string;
+  genres?: string[];
+  productionCountry?: string;
+  imdbLink?: string;
+  musician?: string;
+  writer?: string;
+  publisher?: string;
+  isbn?: string;
+};
+
+export type DatabaseIds = Record<ItemCategory, string>;
+
+export type SyncResult = {
+  created: number;
+  updated: number;
 };

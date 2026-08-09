@@ -34,3 +34,12 @@ jobs:
       - run: npm test
       - run: npm run typecheck
       - run: npm run sync
+      - name: Trigger website rebuild
+        env:
+          CLOUDFLARE_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CLOUDFLARE_DEPLOY_HOOK" ]; then
+            echo "CLOUDFLARE_DEPLOY_HOOK is not configured; skipping website rebuild."
+            exit 0
+          fi
+          curl --fail --silent --show-error --request POST "$CLOUDFLARE_DEPLOY_HOOK"
